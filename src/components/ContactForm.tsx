@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import ReCAPTCHA from "react-google-recaptcha";
 
 export const ContactForm: React.FC = () => {
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+    const captchaRef = useRef<ReCAPTCHA>(null);
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setStatus('submitting');
+
+        const token = await captchaRef.current?.executeAsync();
 
         const formData = new FormData(e.currentTarget);
         const data = Object.fromEntries(formData.entries());
@@ -13,7 +17,7 @@ export const ContactForm: React.FC = () => {
         try {
             const response = await fetch('/.netlify/functions/send-email', {
                 method: 'POST',
-                body: JSON.stringify(data),
+                body: JSON.stringify({ ...data, captchaToken: token }),
                 headers: {
                     'Content-Type': 'application/json',
                 },
@@ -72,6 +76,11 @@ export const ContactForm: React.FC = () => {
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                            <ReCAPTCHA
+                                ref={captchaRef}
+                                size="invisible"
+                                sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                            />
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                                 <label htmlFor="name" style={{ fontWeight: 'bold', color: 'var(--color-factory-text)' }}>Name</label>
                                 <input type="text" id="name" name="name" required placeholder="Your Name" style={{
@@ -122,6 +131,10 @@ export const ContactForm: React.FC = () => {
                                     {status === 'submitting' ? 'Sending...' : 'Send Message'}
                                 </button>
                             </div>
+
+                            <p style={{ fontSize: '0.8rem', color: 'var(--color-factory-text)', opacity: 0.6, marginTop: '0.5rem', textAlign: 'center' }}>
+                                This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Terms of Service</a> apply.
+                            </p>
 
                             {status === 'error' && (
                                 <p style={{ color: 'red', marginTop: '1rem', textAlign: 'center' }}>Something went wrong. Please try again.</p>

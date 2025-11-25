@@ -10,10 +10,19 @@ export const handler: Handler = async (event) => {
 
     try {
         const body = JSON.parse(event.body || '{}');
-        const { name, email, message } = body;
+        const { name, email, message, captchaToken } = body;
 
-        if (!name || !email || !message) {
+        if (!name || !email || !message || !captchaToken) {
             return { statusCode: 400, body: 'Missing required fields' };
+        }
+
+        const verifyResponse = await fetch(`https://www.google.com/recaptcha/api/siteverify?secret=${process.env.RECAPTCHA_SECRET_KEY}&response=${captchaToken}`, {
+            method: 'POST',
+        });
+        const verifyData = await verifyResponse.json() as { success: boolean };
+
+        if (!verifyData.success) {
+            return { statusCode: 400, body: 'Invalid captcha' };
         }
 
         const data = await resend.emails.send({
