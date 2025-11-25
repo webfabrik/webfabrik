@@ -7,11 +7,12 @@ export const ContactForm: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        const form = e.currentTarget;
         setStatus('submitting');
 
         const token = await captchaRef.current?.executeAsync();
 
-        const formData = new FormData(e.currentTarget);
+        const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
         try {
@@ -25,11 +26,11 @@ export const ContactForm: React.FC = () => {
 
             if (response.ok) {
                 setStatus('success');
-                (e.target as HTMLFormElement).reset();
+                form.reset();
             } else {
                 setStatus('error');
             }
-        } catch (error) {
+        } catch {
             setStatus('error');
         }
     };

@@ -1,10 +1,23 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { vi } from 'vitest';
+import { vi, type Mock } from 'vitest';
+import React from 'react';
 import { ContactForm } from './ContactForm';
+
+vi.mock('react-google-recaptcha', () => {
+    return {
+        default: React.forwardRef((_props, ref) => {
+            React.useImperativeHandle(ref, () => ({
+                executeAsync: () => Promise.resolve('mock-token'),
+                reset: () => {},
+            }));
+            return <div data-testid="recaptcha-mock" />;
+        }),
+    };
+});
 
 describe('ContactForm', () => {
     beforeEach(() => {
-        globalThis.fetch = vi.fn() as any;
+        globalThis.fetch = vi.fn();
     });
 
     it('renders correctly', () => {
@@ -16,7 +29,7 @@ describe('ContactForm', () => {
     });
 
     it('submits the form successfully', async () => {
-        (globalThis.fetch as any).mockResolvedValueOnce({
+        (globalThis.fetch as Mock).mockResolvedValueOnce({
             ok: true,
             json: async () => ({}),
         });
@@ -41,12 +54,13 @@ describe('ContactForm', () => {
                 name: 'John Doe',
                 email: 'john@example.com',
                 message: 'Hello there',
+                captchaToken: 'mock-token',
             }),
         }));
     });
 
     it('handles submission error', async () => {
-        (globalThis.fetch as any).mockResolvedValueOnce({
+        (globalThis.fetch as Mock).mockResolvedValueOnce({
             ok: false,
         });
 

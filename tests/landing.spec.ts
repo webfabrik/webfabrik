@@ -7,8 +7,8 @@ test('landing page has title and contact form', async ({ page }) => {
     await expect(page).toHaveTitle(/Webfabrik/);
 
     // Check Hero section
-    await expect(page.getByRole('heading', { name: 'Webfabrik.nl' })).toBeVisible();
-    await expect(page.getByText('Modern web solutions from Noordwijk')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Webfabrik', exact: true })).toBeVisible();
+    await expect(page.getByText('Crafting premium digital infrastructures in the dunes of Noordwijk.')).toBeVisible();
 
     // Check Services section
     await expect(page.getByText('Full Experience Engineering')).toBeVisible();
