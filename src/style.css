@@ -1,0 +1,190 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+:root {
+  color-scheme: light;
+  --ink: #1d1a22;
+  --sky: #a9dcee;
+  --brick: #c8402c;
+  --brick-deep: #b93a27;
+  --ayllu: #ffd500;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 18px/1.5 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+p { text-wrap: pretty; }
+img, svg { display: block; }
+img { max-width: 100%; }
+
+a { color: inherit; text-underline-offset: 5px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+h1, h2 { text-wrap: balance; }
+h1 {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  line-height: 1;
+  font-weight: 780;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+h2 {
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.04;
+  font-weight: 760;
+  font-stretch: 108%;
+  letter-spacing: -0.015em;
+}
+h3 { font-size: 1.65rem; line-height: 1.15; font-weight: 720; }
+
+.wrap { max-width: 1240px; margin-inline: auto; padding-inline: 24px; }
+.band { padding-block: clamp(56px, 7vw, 96px); display: flex; flex-direction: column; gap: 44px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.button:hover { background: #3a3542; }
+.button.light { background: #fff; color: var(--ink); }
+.button.light:hover { background: #e9f6fb; }
+.button:focus-visible { outline-color: var(--ink); }
+
+/* Kop met de fabriek */
+.hero { background: var(--sky); overflow: clip; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 20px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 1.4rem;
+  font-weight: 750;
+  font-stretch: 112%;
+  text-decoration: none;
+}
+.brand svg { flex: none; width: 38px; height: 28px; }
+nav { display: flex; align-items: center; gap: 28px; flex: none; }
+.nav-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.nav-link:hover { text-decoration: underline; }
+.lang {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.lang:hover { background: #fff; }
+.intro { padding-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+.intro p { max-width: 56ch; font-size: clamp(1.125rem, 1.7vw, 1.3rem); }
+
+/* De hoogte bepaalt de maat; aan de zijkanten loopt de tekening door buiten het vlak. */
+.factory {
+  --h: clamp(290px, 36vw, 560px);
+  height: var(--h);
+  width: calc(var(--h) * 1200 / 430);
+  margin-left: calc(50% - var(--h) * 600 / 430);
+  max-width: none;
+  overflow: visible;
+}
+.sign { font-stretch: 112%; }
+.products { animation: roll-out 2.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes roll-out { from { transform: translateX(-560px); } }
+
+/* Ayllu */
+.ayllu { background: var(--ayllu); }
+.ayllu-grid {
+  padding-top: clamp(48px, 7vw, 88px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.ayllu-text { flex: 1 1 440px; max-width: 600px; display: flex; flex-direction: column; gap: 22px; }
+.ayllu-text > svg { width: 72px; height: 72px; }
+.ayllu-text ul { border-top: 2px solid; }
+.ayllu-text li { padding-block: 12px; border-bottom: 2px solid; font-weight: 600; }
+.phone {
+  flex: 0 1 360px;
+  aspect-ratio: 360 / 620;
+  margin-inline: auto;
+  padding: 12px 12px 0;
+  border-radius: 44px 44px 0 0;
+  background: var(--ink);
+  overflow: hidden;
+}
+.phone img { width: 100%; height: auto; border-radius: 32px 32px 0 0; }
+
+/* Projecten */
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 40px; }
+.projects article { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.projects img { width: 100%; height: auto; border: 2px solid; border-radius: 8px; }
+.projects h3 { margin-top: 6px; }
+.projects p { max-width: 54ch; }
+.projects a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration: underline; }
+.projects a:hover { color: #9c2c1e; }
+
+/* Werkwijze: drie stappen op één lopende band */
+.work { background: var(--sky); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); row-gap: 48px; }
+.steps svg { box-sizing: content-box; width: 200px; height: 120px; }
+.steps h3 { margin-bottom: 8px; padding: 22px 28px 0 0; border-top: 12px solid; }
+.steps p { padding-right: 28px; }
+
+/* Contact */
+.contact { background: var(--brick-deep); color: #fff; }
+.contact .band { gap: 28px; padding-bottom: 36px; }
+.mail {
+  align-self: flex-start;
+  font-size: clamp(1.5rem, 4.4vw, 3.25rem);
+  line-height: 1.2;
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+.mail:hover { color: #ffd9d1; }
+.legal {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 2px solid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 32px;
+  font-size: 1rem;
+}
+
+@media (min-width: 900px) {
+  .ayllu-text { padding-bottom: clamp(0px, 7vw, 88px); }
+}
+@media (max-width: 760px) {
+  .nav-link, .sign { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .products { animation: none; }
+}
