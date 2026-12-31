@@ -42,6 +42,7 @@ const nl = {
   contactText: 'Vertel kort wat je zoekt. Je mail komt direct bij mij terecht.',
   company: 'Van den Ende IT, handelend onder de naam WebFabrik',
   kvk: 'KvK 69218161',
+  vat: 'Btw-id NL002057064B14',
 }
 
 export type Content = typeof nl
@@ -83,6 +84,7 @@ const en: Content = {
   contactText: 'Tell me briefly what you are looking for. Your email comes straight to me.',
   company: 'Van den Ende IT, trading as WebFabrik',
   kvk: 'Dutch Chamber of Commerce (KvK) 69218161',
+  vat: 'VAT ID NL002057064B14',
 }
 
 export const CONTENT: Record<Lang, Content> = { nl, en }

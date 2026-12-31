@@ -93,7 +93,7 @@ export function Page({ lang }: { lang: Lang }) {
           <h2>{t.contactHeading}</h2>
           <p>{t.contactText}</p>
           <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <div className="legal"><span>{t.company}</span><span>{t.kvk}</span></div>
+          <div className="legal"><span>{t.company}</span><span>{t.kvk}</span><span>{t.vat}</span></div>
         </div>
       </footer>
     </>
