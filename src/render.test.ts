@@ -26,5 +26,6 @@ describe.each<[Lang, string, string]>([
   it('noemt de bedrijfsgegevens', () => {
     expect(html).toContain('Van den Ende IT')
     expect(html).toContain('69218161')
+    expect(html).toContain('NL002057064B14')
   })
 })
